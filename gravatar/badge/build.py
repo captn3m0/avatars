@@ -85,15 +85,21 @@ def page(icon_name, data, *lines, font=SANS, size=44):
     return im
 
 
-def badge():
+def badge(scale=1):
     src = Image.open(HERE.parent / "badge.png").convert("RGBA")
     flat = Image.alpha_composite(Image.new("RGBA", src.size, "white"), src).convert("L")
+    if scale != 1:
+        small = flat.resize((round(W * scale), round(H * scale)), Image.LANCZOS)
+        flat = Image.new("L", (W, H), 255)
+        flat.paste(small, ((W - small.width) // 2, (H - small.height) // 2))
     px = flat.load()
     im = flat.point(lambda v: 255 if v > 165 else 0)
     out = im.load()
     # The translucent strip becomes a dot stipple so it survives in 1-bit.
-    for y in range(420, 488, 4):
-        for x in range(48, 517, 4):
+    left, right = (round(W / 2 + (x - W / 2) * scale) for x in (48, 517))
+    top, bottom = (round(H / 2 + (y - H / 2) * scale) for y in (420, 488))
+    for y in range(top, bottom, 4):
+        for x in range(left, right, 4):
             if 110 < px[x, y] < 165:
                 for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
                     if px[x + dx, y + dy] < 165:

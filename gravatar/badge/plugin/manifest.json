@@ -1,0 +1,8 @@
+{
+  "name": "badge",
+  "title": "Badge mode",
+  "description": "Cycles pages, light and colours when badge.epub is opened.",
+  "author": "Nemo",
+  "version": "1.0.0",
+  "requires": ["psram"]
+}

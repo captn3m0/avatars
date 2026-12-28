@@ -1,0 +1,6 @@
+{
+  "title": "Badge mode",
+  "events": {
+    "reader.open": { "app": "app.bin", "mode": "launch", "require_meta": "badge_mode" }
+  }
+}
