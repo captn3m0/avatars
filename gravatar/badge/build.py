@@ -21,6 +21,7 @@ SANS = "/usr/share/fonts/noto/NotoSans-Bold.ttf"
 MONO = "/usr/share/fonts/noto/NotoSansMono-Bold.ttf"
 UID = "urn:uuid:5f0c4b52-6b0e-4c55-9d3e-7c1f63690468"
 SIGNAL = "https://signal.me/#eu/WqCPePbGG+Ye0ryfNO7MZGA/Mux0ntH7iYvPSploqttdwxMCQp9IeoQwFXIk2FQa"
+REDACTED = "[[REDACTED]]"
 FINGERPRINT = ["468F 9102 AB8B F8C9 59C2", "F9A4 F94E A74A 4EA9 EB52"]
 
 XHTML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -45,6 +46,8 @@ CONTAINER = (
 
 def phone(prefix):
     def parse(value):
+        if value == REDACTED:
+            return value
         number = re.sub(r"[\s()-]", "", value)
         if not re.fullmatch(re.escape(prefix) + r"\d{6,12}", number):
             raise argparse.ArgumentTypeError(f"expected a number starting with {prefix}")
